@@ -437,7 +437,10 @@ function Get-ScheduledTaskData {
     }
 
     Get-ScheduledTask -ErrorAction Stop |
-        Select-Object TaskPath, TaskName, State
+        Select-Object TaskPath, TaskName,  @{
+            Name = 'State'
+            Expression = { [string]$_.State }
+        }
 }
 
 # =============================================================================
